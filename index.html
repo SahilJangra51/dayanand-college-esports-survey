@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>College Esports Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg-0:#0b0f12;--bg-1:#10161c;--accent:#00ff99;--accent-weak:#00cc7a;--text:#e6f7ef;--muted:#a8c7bb;--error:#ff4d6d;--info:#69c0ff;--success:#4cd97a}
+  *{box-sizing:border-box}html,body{height:100%}html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(1200px 800px at 20% 10%,#0f1720 0%,var(--bg-0) 50%,#0a0f14 100%);animation:bgPulse 8s ease-in-out infinite}
+  @keyframes bgPulse{0%{filter:brightness(1)}50%{filter:brightness(1.06)}100%{filter:brightness(1)}}
+  .page{min-height:100vh;display:grid;grid-template-rows:auto 1fr;gap:20px;padding:24px}
+  .header{text-align:center}
+  .title{font-size:2rem;letter-spacing:.5px;margin:0 0 6px;color:var(--text);text-shadow:0 0 8px rgba(0,255,153,.25);animation:neonPulse 3.5s ease-in-out infinite}
+  .subtitle{margin:0;color:var(--muted);font-size:.95rem}
+  @keyframes neonPulse{0%{text-shadow:0 0 10px rgba(0,255,153,.25),0 0 20px rgba(0,255,153,.2)}50%{text-shadow:0 0 16px rgba(0,255,153,.45),0 0 28px rgba(0,255,153,.35)}100%{text-shadow:0 0 10px rgba(0,255,153,.25),0 0 20px rgba(0,255,153,.2)}}
+  .card{max-width:820px;margin:0 auto;background:linear-gradient(180deg,rgba(16,22,28,.92),rgba(11,15,18,.94));border:1px solid rgba(0,255,153,.25);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 18px rgba(0,255,153,.08);padding:24px;transition:box-shadow 240ms ease,transform 240ms ease}
+  .card:hover{box-shadow:0 12px 36px rgba(0,0,0,.6),0 0 24px rgba(0,255,153,.25);transform:translateY(-1px)}
+  .section-title{margin:0 0 14px;font-size:1.35rem}
+  .question{margin-top:0;text-align:center}
+  .actions{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .btn{appearance:none;border:none;color:#0b0f12;background:linear-gradient(180deg,var(--accent) 0%,#21f2a3 60%,var(--accent) 100%);padding:12px 18px;border-radius:12px;font-weight:600;letter-spacing:.2px;cursor:pointer;box-shadow:0 10px 22px rgba(0,255,153,.28),0 0 0 2px rgba(0,255,153,.25) inset;transition:transform 160ms ease,box-shadow 160ms ease,filter 160ms ease}
+  .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 28px rgba(0,255,153,.38),0 0 0 2px rgba(0,255,153,.35) inset}
+  .btn:active{transform:translateY(0) scale(.99)}
+  .btn:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(0,255,153,.35)}
+  .btn-no{background:#222a30;color:var(--text);box-shadow:0 10px 20px rgba(255,77,109,.2)}
+  .btn-no:hover{box-shadow:0 14px 26px rgba(255,77,109,.3)}
+  .btn-submit{min-width:168px}
+  .field{display:grid;gap:6px;margin:12px 0}
+  label{font-weight:500}
+  input[type="text"],select,textarea{width:100%;background:#0f1419;border:1px solid #24343f;color:var(--text);padding:12px;border-radius:12px;outline:none;transition:border-color 160ms ease,box-shadow 160ms ease}
+  input[type="text"]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,255,153,.18)}
+  textarea{resize:vertical}
+  .games-container{margin-top:6px}
+  .games-title{margin:10px 0;font-size:1.06rem;color:var(--muted)}
+  .games-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .game-option{display:flex;align-items:center;gap:12px;padding:12px;background:#0d1216;border:1px solid #1f2a33;border-radius:12px;transition:border-color 160ms ease,box-shadow 160ms ease,transform 160ms ease}
+  .game-option:hover{border-color:var(--accent-weak);box-shadow:0 0 0 3px rgba(0,255,153,.08)}
+  .game-option input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent)}
+  .game-option span{font-size:.98rem}
+  .game-option input[type="checkbox"]:checked + span{color:var(--accent);text-shadow:0 0 8px rgba(0,255,153,.4);transform:scale(1.03);transition:transform 160ms ease,color 160ms ease,text-shadow 160ms ease;animation:pulse 180ms ease}
+  .game-option:has(input[type="checkbox"]:checked){border-color:var(--accent-weak);box-shadow:0 0 0 4px rgba(0,255,153,.12)}
+  @keyframes pulse{0%{filter:brightness(1)}50%{filter:brightness(1.2)}100%{filter:brightness(1)}}
+  .other-wrapper{margin-top:12px}
+  .other-input-wrapper{margin-top:8px}
+  .other-label{font-size:.9rem;color:var(--muted);margin-bottom:4px;display:inline-block}
+  .hint{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+  .status{max-width:820px;margin:0 auto;padding:10px 14px;border-radius:12px;background:#0e1317;border:1px solid #1f2a33;min-height:24px}
+  .status:empty{display:none}
+  .status.info{border-color:#275b83;color:#bfe2ff}
+  .status.error{border-color:#533243;color:#ffc2ce;box-shadow:0 0 0 3px rgba(255,77,109,.15)}
+  .status.success{border-color:#215e43;color:#c5f5dd;box-shadow:0 0 0 3px rgba(0,255,153,.15)}
+  .section{opacity:1;transform:translateY(0);transition:opacity 220ms ease,transform 220ms ease}
+  .is-hidden{display:none !important}
+  .animate-in{animation:fadeSlideIn 240ms ease}
+  @keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .fade-up{animation:fadeUp 260ms ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @media (max-width:640px){.title{font-size:1.6rem}.card{padding:20px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <!-- Header with soft neon glow animation -->
+  <header class="header">
+    <h1 class="title">College Esports Survey</h1>
+    <p class="subtitle">Help us plan the next campus gaming event</p>
+  </header>
+
+  <!-- Status messages for success/error (aria-live for accessibility) -->
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <!-- Section 1: Initial question -->
+  <section id="section-initial" class="card section animate-in">
+    <h2 class="question">Should our college host an Esports Event?</h2>
+    <div class="actions">
+      <button id="btn-yes" class="btn btn-yes" type="button">Yes 👍</button>
+      <button id="btn-no" class="btn btn-no" type="button">No 👎</button>
+    </div>
+  </section>
+
+  <!-- Section 2: Survey form -->
+  <section id="section-form" class="card section is-hidden" aria-hidden="true">
+    <h2 class="section-title">Tell us more</h2>
+    <form id="survey-form" novalidate>
+      <!-- Full Name -->
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" name="Name" type="text" required placeholder="e.g., Alex Kumar" />
+      </div>
+
+      <!-- Class / Year -->
+      <div class="field">
+        <label for="classyear">Class / Year</label>
+        <input id="classyear" name="Class" type="text" required placeholder="e.g., B.Tech CSE - 2nd Year" />
+      </div>
+
+      <!-- Device selection -->
+      <div class="field">
+        <label for="device">Are you a Mobile or PC gamer?</label>
+        <select id="device" name="Device" required>
+          <option value="">Select your device</option>
+          <option value="Mobile">Mobile 📱</option>
+          <option value="PC">PC 🖥️</option>
+        </select>
+      </div>
+
+      <!-- Games checklist (dynamically shown based on device) -->
+      <div id="games-container" class="games-container">
+        <p class="hint">Pick your favorite titles (optional but helpful)</p>
+
+        <!-- Mobile games list -->
+        <div id="games-mobile" class="games-list is-hidden" aria-hidden="true">
+          <h3 class="games-title">Mobile Games</h3>
+          <label class="game-option"><input type="checkbox" name="Games" value="Free Fire"><span>Free Fire</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="BGMI"><span>BGMI</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="Mobile Legends"><span>Mobile Legends</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="COD Mobile"><span>COD Mobile</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="Marvel Rivals"><span>Marvel Rivals</span></label>
+        </div>
+
+        <!-- PC games list -->
+        <div id="games-pc" class="games-list is-hidden" aria-hidden="true">
+          <h3 class="games-title">PC Games</h3>
+          <label class="game-option"><input type="checkbox" name="Games" value="Valorant"><span>Valorant</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="PUBG PC"><span>PUBG PC</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="Counter Strike 2"><span>Counter Strike 2</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="Mortal Kombat"><span>Mortal Kombat</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="Tekken"><span>Tekken</span></label>
+          <label class="game-option"><input type="checkbox" name="Games" value="Street Fighter"><span>Street Fighter</span></label>
+        </div>
+
+        <!-- Other game checkbox shared for both lists -->
+        <div id="other-wrapper" class="other-wrapper is-hidden" aria-hidden="true">
+          <label class="game-option">
+            <input type="checkbox" id="other-checkbox" value="Other">
+            <span>Other</span>
+          </label>
+          <div id="other-input-wrapper" class="other-input-wrapper is-hidden" aria-hidden="true">
+            <label for="other-game" class="other-label">Specify other game</label>
+            <input id="other-game" name="OtherGame" type="text" placeholder="Type the game name" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestions / Comments -->
+      <div class="field">
+        <label for="suggestions">Suggestions / Comments</label>
+        <textarea id="suggestions" name="Suggestions" rows="4" placeholder="Share any ideas for formats, prizes or improvements"></textarea>
+      </div>
+
+      <!-- Submit -->
+      <div class="actions">
+        <button id="submit-btn" class="btn btn-submit" type="submit">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Section 3: Thank-you for No -->
+  <section id="section-thanks" class="card section is-hidden" aria-hidden="true">
+    <h2 class="section-title">🙏 Thanks for your response!</h2>
+    <p>Your feedback helps us plan better events in the future.</p>
+  </section>
+</main>
+
+<script>
+  // Utility: show a status message to users (screen-reader friendly)
+  const statusEl = document.getElementById('status');
+  function showMessage(text, type = 'info') {
+    statusEl.textContent = text;
+    statusEl.className = 'status ' + type;
+  }
+
+  // Section toggling with smooth animation
+  const sectionInitial = document.getElementById('section-initial');
+  const sectionForm = document.getElementById('section-form');
+  const sectionThanks = document.getElementById('section-thanks');
+
+  function showSection(sec) {
+    [sectionInitial, sectionForm, sectionThanks].forEach(s => {
+      if (s === sec) {
+        s.classList.remove('is-hidden');
+        s.setAttribute('aria-hidden', 'false');
+        s.classList.add('animate-in');
+        setTimeout(() => s.classList.remove('animate-in'), 350);
+      } else {
+        s.classList.add('is-hidden');
+        s.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
+  // Initial question buttons
+  document.getElementById('btn-yes').addEventListener('click', () => {
+    showSection(sectionForm);
+    showMessage('Great! Please complete the survey to help us plan.', 'success');
+  });
+
+  document.getElementById('btn-no').addEventListener('click', () => {
+    showSection(sectionThanks);
+    showMessage('Thanks for letting us know. Your feedback is noted.', 'info');
+  });
+
+  // Device -> show relevant games list
+  const deviceSelect = document.getElementById('device');
+  const gamesMobile = document.getElementById('games-mobile');
+  const gamesPC = document.getElementById('games-pc');
+  const otherWrapper = document.getElementById('other-wrapper');
+  const otherCheckbox = document.getElementById('other-checkbox');
+  const otherInputWrapper = document.getElementById('other-input-wrapper');
+  const otherGameInput = document.getElementById('other-game');
+
+  function clearGameSelections() {
+    [...gamesMobile.querySelectorAll('input[type=checkbox]')].forEach(c => c.checked = false);
+    [...gamesPC.querySelectorAll('input[type=checkbox]')].forEach(c => c.checked = false);
+    otherCheckbox.checked = false;
+    otherGameInput.value = '';
+    otherInputWrapper.classList.add('is-hidden');
+    otherInputWrapper.setAttribute('aria-hidden', 'true');
+  }
+
+  deviceSelect.addEventListener('change', () => {
+    clearGameSelections();
+
+    const val = deviceSelect.value;
+    gamesMobile.classList.add('is-hidden');
+    gamesPC.classList.add('is-hidden');
+    gamesMobile.setAttribute('aria-hidden', 'true');
+    gamesPC.setAttribute('aria-hidden', 'true');
+    otherWrapper.classList.add('is-hidden');
+    otherWrapper.setAttribute('aria-hidden', 'true');
+
+    if (val === 'Mobile') {
+      gamesMobile.classList.remove('is-hidden');
+      gamesMobile.setAttribute('aria-hidden', 'false');
+      gamesMobile.classList.add('fade-up');
+      setTimeout(() => gamesMobile.classList.remove('fade-up'), 300);
+      otherWrapper.classList.remove('is-hidden');
+      otherWrapper.setAttribute('aria-hidden', 'false');
+    } else if (val === 'PC') {
+      gamesPC.classList.remove('is-hidden');
+      gamesPC.setAttribute('aria-hidden', 'false');
+      gamesPC.classList.add('fade-up');
+      setTimeout(() => gamesPC.classList.remove('fade-up'), 300);
+      otherWrapper.classList.remove('is-hidden');
+      otherWrapper.setAttribute('aria-hidden', 'false');
+    }
+  });
+
+  // Other checkbox -> show input field when selected
+  otherCheckbox.addEventListener('change', () => {
+    if (otherCheckbox.checked) {
+      otherInputWrapper.classList.remove('is-hidden');
+      otherInputWrapper.setAttribute('aria-hidden', 'false');
+      otherGameInput.focus();
+    } else {
+      otherInputWrapper.classList.add('is-hidden');
+      otherInputWrapper.setAttribute('aria-hidden', 'true');
+      otherGameInput.value = '';
+    }
+  });
+
+  // Form submission -> POST to Google Apps Script Web App URL
+  const formEl = document.getElementById('survey-form');
+  const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxAfkmFKctPfyepC0muXeeV-Hu5ZtinEgR-eKGC4EjHuflpu6GFrLRYya0eM6oPfA0K/exec';
+
+  function getSelectedGames() {
+    const activeList = !gamesMobile.classList.contains('is-hidden') ? gamesMobile : (!gamesPC.classList.contains('is-hidden') ? gamesPC : null);
+    if (!activeList) return [];
+    return [...activeList.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+  }
+
+  formEl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Basic validation for required fields
+    const name = document.getElementById('name').value.trim();
+    const cls = document.getElementById('classyear').value.trim();
+    const device = deviceSelect.value;
+    const suggestions = document.getElementById('suggestions').value.trim();
+
+    if (!name) { showMessage('Please enter your full name.', 'error'); document.getElementById('name').focus(); return; }
+    if (!cls) { showMessage('Please enter your class / year.', 'error'); document.getElementById('classyear').focus(); return; }
+    if (!device) { showMessage('Please select your gaming device.', 'error'); deviceSelect.focus(); return; }
+
+    const selectedGames = getSelectedGames();
+    const otherSelected = otherCheckbox.checked;
+    const otherText = otherGameInput.value.trim();
+
+    if (otherSelected && !otherText) {
+      showMessage('Please type the name of the other game.', 'error');
+      otherGameInput.focus();
+      return;
+    }
+
+    if (selectedGames.length === 0 && !otherSelected) {
+      showMessage('Tip: Selecting at least one game helps us plan better.', 'info');
+    }
+
+    // Prepare payload: send Games as comma-separated string; send OtherGame separately
+    const fd = new FormData();
+    fd.append('Name', name);
+    fd.append('Class', cls);
+    fd.append('Device', device);
+    fd.append('Games', selectedGames.join(', '));
+    fd.append('OtherGame', otherSelected ? otherText : '');
+    fd.append('Suggestions', suggestions);
+    fd.append('UserAgent', navigator.userAgent);
+
+try {
+  const res = await fetch(SUBMIT_URL, { method: 'POST', body: fd });
+  console.log('HTTP status:', res.status, res.statusText);
+
+  // Try parse JSON, else print text
+  let text = await res.text();
+  console.log('Raw response text:', text);
+
+  let data;
+  try { data = JSON.parse(text); } catch(e) { data = null; }
+  console.log('Parsed response:', data);
+
+  if (data && data.result === 'success') {
+    showMessage('✅ Submitted successfully! Thanks for your input.', 'success');
+    // ...
+  } else {
+    // show server error if present
+    showMessage('❌ Submission failed. Server responded: ' + (data && data.error ? data.error : res.status + ' ' + res.statusText), 'error');
+    console.error('Submission error details:', data || text);
+  }
+} catch (err) {
+  showMessage('❌ Submission failed (network). Check console for details.', 'error');
+  console.error('Fetch error:', err);
+}
+
+  });
+</script>
+</body>
+</html>
